@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acquirebound-mvp"
+version = "0.1.0"
+description = "A policy-constrained acquisition broker MVP"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.6,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "hypothesis>=6"]
+docker = ["docker>=7"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["errors", "ir", "db", "ledger", "broker", "policy", "executor"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
